@@ -1,0 +1,17 @@
+[Unit]
+Description=Runappi FastAPI service
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=runappi
+Group=runappi
+WorkingDirectory=/opt/runappi/api
+EnvironmentFile=/opt/runappi/api/.env
+ExecStart=/opt/runappi/api/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

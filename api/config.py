@@ -1,9 +1,12 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
+import os
+from dotenv import load_dotenv
+
 
 class Settings(BaseSettings):
-    database_url: str = "sqlite:///./app.db"
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    class Config:
-        env_file = ".env"
+    database_url: str = os.getenv("DATABASE_URL")
+
 
 settings = Settings()

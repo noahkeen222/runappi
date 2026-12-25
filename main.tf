@@ -176,7 +176,7 @@ resource "google_compute_instance" "runappi" {
     apt-get update -q
     apt-get install -y -q \
       python3 python3-pip python3-venv \
-      git curl unzip
+      git curl unzip nginx libpq-dev
     # Install PostgreSQL only if missing
     if ! command -v psql >/dev/null 2>&1; then
       apt-get install -y -q postgresql postgresql-contrib
